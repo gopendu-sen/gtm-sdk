@@ -3,64 +3,137 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout
-  title="Quickstart Guides"
-  description="Set up the GTM Positioning Engine with the CLI, VS Code, Cursor, Claude Code, and Antigravity."
+  title="Install & Quickstart Guides"
+  description="Detailed installation and quickstart setup for the CLI, VS Code, Cursor, Claude Code, and Antigravity."
   currentPath="/quickstart/"
 >
-  <h1>Quickstart Guides</h1>
+  <h1>Install &amp; Quickstart Guides</h1>
   <p>
-    Requires Node.js 20+. All integrations run locally over CLI or Model Context Protocol
-    (<code>stdio</code>) with zero outbound calls from <code>@gtm-sdk/core</code>.
+    Requires <strong>Node.js 20+</strong>, <strong>pnpm 10+</strong> (<code>npm install -g pnpm@10</code>),
+    and optionally <strong>Git</strong> (for <code>sync</code>, <code>release-note</code>, and hooks).
+    All integrations run locally over CLI or Model Context Protocol (<code>stdio</code>) with zero
+    outbound calls from <code>@gtm-sdk/core</code>.
   </p>
 
-  <h2>CLI</h2>
-  <pre><code>gtm init
+  <h2>1. Install &amp; Build from Source</h2>
+  <p>
+    Until tagged releases are published to npm, install and build directly from the repository:
+  </p>
+  <pre><code>{`git clone <repo-url> gtm-sdk
+cd gtm-sdk
+pnpm install --frozen-lockfile
+pnpm -r build
+node packages/cli/dist/index.js --help`}</code></pre>
+
+  <h3>Optional: Put <code>gtm</code> on Your <code>PATH</code></h3>
+  <p>Either add a shell alias pointing to the built binary:</p>
+  <pre><code>{`echo 'alias gtm="node /path/to/gtm-sdk/packages/cli/dist/index.js"' >> ~/.zshrc
+source ~/.zshrc`}</code></pre>
+  <p>Or link globally with pnpm (avoid <code>npm link</code> because workspace packages use <code>workspace:*</code>):</p>
+  <pre><code>{`pnpm setup
+source ~/.zshrc
+pnpm --dir packages/cli link --global
+pnpm --dir packages/mcp-server link --global`}</code></pre>
+  <p>
+    Once published to the npm registry via <code>release.yml</code>, you can also install via
+    <code>npm install -g @gtm-sdk/cli</code>.
+  </p>
+
+  <h2>2. CLI Workflow &amp; Flags</h2>
+  <pre><code>{`cd /path/to/your-app
+gtm init --name "YourProduct"
 gtm run positioning-brief
 gtm run landing-page --notes "Focus on technical founders"
+gtm run release-note --since v0.1.0
 gtm sync
 gtm hook install
-gtm serve</code></pre>
+gtm serve`}</code></pre>
+  <table>
+    <thead>
+      <tr>
+        <th>Command</th>
+        <th>Flags</th>
+        <th>Purpose</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>gtm init</code></td>
+        <td><code>-f, --force</code>, <code>-n, --name</code>, <code>--cwd</code></td>
+        <td>Scaffolds <code>.gtm/brand.yaml</code>, <code>.gtm/ignore</code>, and adds <code>.gtm/out/</code> to <code>.gitignore</code>.</td>
+      </tr>
+      <tr>
+        <td><code>gtm run [goal]</code></td>
+        <td><code>--notes</code>, <code>--since</code>, <code>--cwd</code>, <code>--stdout</code></td>
+        <td>Runs the pipeline and writes <code>.gtm/out/*.md</code> (interactive selector if <code>goal</code> is omitted in a TTY).</td>
+      </tr>
+      <tr>
+        <td><code>gtm sync</code></td>
+        <td><code>--since</code>, <code>--cwd</code></td>
+        <td>Diffs non-ignored changes since the latest git tag and flags stale <code>.gtm/out/</code> files.</td>
+      </tr>
+      <tr>
+        <td><code>gtm hook install|remove</code></td>
+        <td><code>--cwd</code></td>
+        <td>Manages a marker-guarded <code>.git/hooks/post-tag</code> reminder hook.</td>
+      </tr>
+      <tr>
+        <td><code>gtm serve</code></td>
+        <td><code>--cwd</code></td>
+        <td>Starts <code>@gtm-sdk/mcp-server</code> over <code>stdio</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. VS Code &amp; Cursor Extension (<code>.vsix</code>)</h2>
+  <pre><code>{`pnpm --filter gtm-sdk-vscode build
+pnpm --filter gtm-sdk-vscode package
+
+code --install-extension packages/vscode-extension/gtm-sdk-vscode-0.1.0.vsix
+cursor --install-extension packages/vscode-extension/gtm-sdk-vscode-0.1.0.vsix`}</code></pre>
   <p>
-    <code>gtm init</code> scaffolds <code>.gtm/brand.yaml</code>, creates <code>.gtm/ignore</code>,
-    and appends <code>.gtm/out/</code> to <code>.gitignore</code>. Generated files never
-    auto-publish.
+    In <strong>VS Code</strong>, <strong>Cursor</strong>, or <strong>Antigravity</strong>, you can
+    also open Extensions → <code>...</code> → <strong>Install from VSIX...</strong> and select
+    <code>packages/vscode-extension/gtm-sdk-vscode-0.1.0.vsix</code>. Then run
+    <strong>GTM: Initialize Workspace</strong> and <strong>GTM: Generate Asset...</strong> from the
+    Command Palette.
   </p>
 
-  <h2>VS Code</h2>
-  <p>
-    Install the <code>gtm-sdk-vscode</code> extension, open the Command Palette, and run
-    <strong>GTM: Initialize Workspace</strong>, then <strong>GTM: Generate Asset...</strong> to open
-    side-by-side Markdown previews or diffs.
-  </p>
-  <p>
-    To enable MCP tools in VS Code, run <strong>GTM: Register MCP Server</strong> or add this to
-    <code>.vscode/mcp.json</code>:
-  </p>
+  <h2>4. MCP Server Setup</h2>
+  <h3>VS Code &amp; Antigravity (<code>.vscode/mcp.json</code>)</h3>
   <pre><code>{`{
   "servers": {
     "gtm-sdk": {
-      "command": "gtm",
-      "args": ["serve"]
+      "command": "node",
+      "args": [
+        "/path/to/gtm-sdk/packages/mcp-server/dist/index.js",
+        "--cwd",
+        "/path/to/your-app"
+      ]
     }
   }
 }`}</code></pre>
 
-  <h2>Cursor</h2>
-  <p>
-    Run <strong>GTM: Register MCP Server</strong> and pick Cursor, or add the entry to
-    <code>.cursor/mcp.json</code>:
-  </p>
+  <h3>Cursor (<code>.cursor/mcp.json</code>)</h3>
   <pre><code>{`{
   "mcpServers": {
     "gtm-sdk": {
-      "command": "gtm",
-      "args": ["serve"]
+      "command": "node",
+      "args": [
+        "/path/to/gtm-sdk/packages/mcp-server/dist/index.js",
+        "--cwd",
+        "/path/to/your-app"
+      ]
     }
   }
 }`}</code></pre>
 
-  <h2>Claude Code</h2>
-  <pre><code>claude mcp add gtm-sdk -- gtm serve</code></pre>
+  <h3>Claude Code</h3>
+  <pre><code>{`claude mcp add gtm-sdk -- node /path/to/gtm-sdk/packages/mcp-server/dist/index.js --cwd /path/to/your-app`}</code></pre>
+  <p>
+    If <code>gtm</code> is linked or installed globally, you may replace the <code>node</code> command
+    with <code>gtm serve --cwd /path/to/your-app</code>.
+  </p>
   <p>
     Available tools: <code>gtm_scan_repo</code>, <code>gtm_get_config</code>,
     <code>gtm_prepare_goal</code>, <code>gtm_verify_claims</code>, and
@@ -68,10 +141,11 @@ gtm serve</code></pre>
     <code>gtm://latest-signals</code>.
   </p>
 
-  <h2>Antigravity</h2>
-  <p>
-    Run <strong>GTM: Register MCP Server</strong> from the Command Palette to register
-    <code>.vscode/mcp.json</code>, or point your workspace MCP settings at <code>gtm serve</code>
-    over <code>stdio</code>.
-  </p>
+  <h2>5. Troubleshooting</h2>
+  <ul>
+    <li><strong><code>pnpm: command not found</code>:</strong> Install pnpm 10 with <code>npm install -g pnpm@10</code>.</li>
+    <li><strong><code>permission denied</code> on <code>dist/index.js</code>:</strong> Re-run <code>pnpm -r build</code> or invoke with <code>node &lt;path&gt;</code>.</li>
+    <li><strong><code>No git diff available</code>:</strong> Ensure the target directory is a git repo with at least one commit and tag, or pass <code>--since &lt;ref&gt;</code>.</li>
+    <li><strong>Docs link check fails:</strong> Run <code>pnpm -r build</code> before <code>pnpm -r test</code> so <code>apps/docs/dist/</code> exists.</li>
+  </ul>
 </BaseLayout>

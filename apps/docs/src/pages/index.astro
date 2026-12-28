@@ -15,12 +15,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     before writing Markdown to <code>.gtm/out/</code>.
   </p>
 
-  <pre><code>npm install -g @gtm-sdk/cli
-gtm init
-gtm run positioning-brief</code></pre>
+  <pre><code>{`# Build from source (Node.js 20+, pnpm 10+)
+pnpm install --frozen-lockfile && pnpm -r build
+
+# Run against any local repository
+node packages/cli/dist/index.js init --cwd /path/to/your-app
+node packages/cli/dist/index.js run positioning-brief --cwd /path/to/your-app`}</code></pre>
 
   <div class="cta-row">
-    <a class="btn primary" href="/quickstart/">Read Quickstart Guides</a>
+    <a class="btn primary" href="/quickstart/">Read Full Install &amp; Quickstart</a>
     <a class="btn" href="/goals/">Explore Goals &amp; Config</a>
   </div>
 
