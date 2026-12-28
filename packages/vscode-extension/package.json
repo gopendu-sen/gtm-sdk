@@ -1,0 +1,61 @@
+{
+  "name": "gtm-sdk-vscode",
+  "displayName": "GTM Positioning Engine",
+  "description": "Local-first, black-box GTM positioning generator and MCP registration for VS Code, Cursor, and Antigravity.",
+  "version": "0.1.0",
+  "publisher": "gtm-sdk",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gtm-sdk/gtm-sdk"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "gtm.initWorkspace",
+        "title": "GTM: Initialize Workspace"
+      },
+      {
+        "command": "gtm.generateAsset",
+        "title": "GTM: Generate Asset..."
+      },
+      {
+        "command": "gtm.syncSinceLastTag",
+        "title": "GTM: Sync Since Last Tag"
+      },
+      {
+        "command": "gtm.registerMcpServer",
+        "title": "GTM: Register MCP Server"
+      }
+    ]
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "build": "node esbuild.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "package": "vsce package --no-dependencies"
+  },
+  "dependencies": {
+    "@gtm-sdk/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.3.2",
+    "esbuild": "^0.25.2",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.1"
+  }
+}

@@ -1,0 +1,88 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Goals & Config"
+  description="Reference for all 5 GTM positioning goals and the .gtm/brand.yaml configuration schema."
+  currentPath="/goals/"
+>
+  <h1>Goal Reference &amp; Configuration</h1>
+  <p>
+    Each goal executes only the internal stages it needs and writes a single Markdown artifact into
+    <code>.gtm/out/</code>.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Goal</th>
+        <th>Internal Stages</th>
+        <th>Output File</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>positioning-brief</code></td>
+        <td>S1 -&gt; S2 -&gt; S5</td>
+        <td><code>.gtm/out/positioning-brief.md</code></td>
+        <td>Alternatives, switching forces, verified differentiators, constraints.</td>
+      </tr>
+      <tr>
+        <td><code>landing-page</code></td>
+        <td>S1 -&gt; S2 -&gt; S3 -&gt; S5</td>
+        <td><code>.gtm/out/landing-page-copy.md</code></td>
+        <td>Hero copy, 3 capability blocks, 3-step workflow, FAQ, tone gate.</td>
+      </tr>
+      <tr>
+        <td><code>launch-kit</code></td>
+        <td>S1 -&gt; S2 -&gt; S3 -&gt; S4 -&gt; S5</td>
+        <td><code>.gtm/out/launch-kit.md</code></td>
+        <td>Combines positioning brief, pitch, landing copy, and channel assets.</td>
+      </tr>
+      <tr>
+        <td><code>outreach</code></td>
+        <td>S1 -&gt; S2 -&gt; S4 -&gt; S5</td>
+        <td><code>.gtm/out/outreach-messages.md</code></td>
+        <td>Awareness post and direct outreach message under 100 words.</td>
+      </tr>
+      <tr>
+        <td><code>release-note</code></td>
+        <td>S1 (diff) -&gt; S4 -&gt; S5</td>
+        <td><code>.gtm/out/release-note-&lt;tag&gt;.md</code></td>
+        <td>Summarizes non-ignored git diffs since the latest tag or <code>--since</code> ref.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Configuration Schema (<code>.gtm/brand.yaml</code>)</h2>
+  <pre><code>{`version: 1
+product_name: ""
+voice:
+  tone: "clear, direct, technical"
+  banned_buzzwords:
+    - "revolutionary"
+    - "game-changing"
+    - "next-gen"
+    - "seamless"
+audience:
+  primary_role: ""
+  secondary_role: ""
+cta:
+  primary_label: "Book a Demo"
+  primary_url: ""
+ignore:
+  - ".env*"
+  - "secrets/**"
+  - "node_modules/**"
+  - "dist/**"`}</code></pre>
+
+  <h2>Security Ignore Guarantees</h2>
+  <p>
+    In addition to <code>.gitignore</code>, <code>.gtm/ignore</code>, and <code>ignore</code> in
+    <code>.gtm/brand.yaml</code>, mandatory security exclusions always block <code>.env*</code>,
+    <code>*.pem</code>, <code>*.key</code>, <code>secrets/**</code>, <code>node_modules/**</code>,
+    and <code>.git/**</code> — even if negated by user ignore rules.
+  </p>
+</BaseLayout>

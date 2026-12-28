@@ -1,0 +1,70 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Local-First Positioning"
+  description="Turn your local repository into verified positioning briefs, landing-page copy, launch kits, outreach, and release notes with zero data exfiltration."
+  currentPath="/"
+>
+  <span class="badge">Local-first · Zero egress · No API keys</span>
+  <h1>Ship verified positioning directly from your codebase.</h1>
+  <p>
+    <strong>GTM Positioning Engine</strong> scans your local repository, runs a 5-stage internal
+    pipeline, and verifies every product claim against real files, routes, and exported symbols
+    before writing Markdown to <code>.gtm/out/</code>.
+  </p>
+
+  <pre><code>npm install -g @gtm-sdk/cli
+gtm init
+gtm run positioning-brief</code></pre>
+
+  <div class="cta-row">
+    <a class="btn primary" href="/quickstart/">Read Quickstart Guides</a>
+    <a class="btn" href="/goals/">Explore Goals &amp; Config</a>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Zero Data Exfiltration</h3>
+      <p>
+        Source code, docs, manifests, and git diffs stay on your machine. Ignored paths like
+        <code>.env*</code>, <code>secrets/**</code>, and <code>node_modules/**</code> are never read.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Zero API Key Friction</h3>
+      <p>
+        Run offline with the CLI or attach <code>@gtm-sdk/mcp-server</code> over <code>stdio</code>
+        in VS Code, Cursor, Claude Code, or Antigravity.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Grounded Claims Only</h3>
+      <p>
+        Every claim is classified as <strong>Verified</strong>, <strong>Exaggerated</strong>, or
+        <strong>Unsupported</strong> with an exact citation table appended to the output.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Neutral Frameworks</h3>
+      <p>
+        Embedded rubrics use plain-English labels for Task Progress &amp; Switching Forces, Market
+        Framing, Concise Narrative Arc, and Revenue Stages.
+      </p>
+    </div>
+  </div>
+
+  <h2>How the Internal Pipeline Works</h2>
+  <p>
+    Pick a single goal — no manual prompt chaining required. The orchestrator executes the
+    necessary stages automatically:
+  </p>
+  <ol>
+    <li><strong>S1 — Signal Extraction:</strong> Reads docs, manifests, routes, symbols, or git diffs while honoring <code>.gtm/ignore</code>.</li>
+    <li><strong>S2 — Market Framing:</strong> Maps verified features to status-quo alternatives, switching forces, and tangible outcomes.</li>
+    <li><strong>S3 — Concise Narrative:</strong> Produces an executive pitch and landing-page wireframe copy with tone-gate buzzword scrubbing.</li>
+    <li><strong>S4 — Channel Assets:</strong> Generates awareness posts, concise outreach under 100 words, or plain-English release notes.</li>
+    <li><strong>S5 — Claim Verification:</strong> Rewrites exaggerated claims, strips unsupported promises, and appends a citation audit table.</li>
+  </ol>
+</BaseLayout>

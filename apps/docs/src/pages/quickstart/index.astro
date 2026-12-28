@@ -1,0 +1,77 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Quickstart Guides"
+  description="Set up the GTM Positioning Engine with the CLI, VS Code, Cursor, Claude Code, and Antigravity."
+  currentPath="/quickstart/"
+>
+  <h1>Quickstart Guides</h1>
+  <p>
+    Requires Node.js 20+. All integrations run locally over CLI or Model Context Protocol
+    (<code>stdio</code>) with zero outbound calls from <code>@gtm-sdk/core</code>.
+  </p>
+
+  <h2>CLI</h2>
+  <pre><code>gtm init
+gtm run positioning-brief
+gtm run landing-page --notes "Focus on technical founders"
+gtm sync
+gtm hook install
+gtm serve</code></pre>
+  <p>
+    <code>gtm init</code> scaffolds <code>.gtm/brand.yaml</code>, creates <code>.gtm/ignore</code>,
+    and appends <code>.gtm/out/</code> to <code>.gitignore</code>. Generated files never
+    auto-publish.
+  </p>
+
+  <h2>VS Code</h2>
+  <p>
+    Install the <code>gtm-sdk-vscode</code> extension, open the Command Palette, and run
+    <strong>GTM: Initialize Workspace</strong>, then <strong>GTM: Generate Asset...</strong> to open
+    side-by-side Markdown previews or diffs.
+  </p>
+  <p>
+    To enable MCP tools in VS Code, run <strong>GTM: Register MCP Server</strong> or add this to
+    <code>.vscode/mcp.json</code>:
+  </p>
+  <pre><code>{`{
+  "servers": {
+    "gtm-sdk": {
+      "command": "gtm",
+      "args": ["serve"]
+    }
+  }
+}`}</code></pre>
+
+  <h2>Cursor</h2>
+  <p>
+    Run <strong>GTM: Register MCP Server</strong> and pick Cursor, or add the entry to
+    <code>.cursor/mcp.json</code>:
+  </p>
+  <pre><code>{`{
+  "mcpServers": {
+    "gtm-sdk": {
+      "command": "gtm",
+      "args": ["serve"]
+    }
+  }
+}`}</code></pre>
+
+  <h2>Claude Code</h2>
+  <pre><code>claude mcp add gtm-sdk -- gtm serve</code></pre>
+  <p>
+    Available tools: <code>gtm_scan_repo</code>, <code>gtm_get_config</code>,
+    <code>gtm_prepare_goal</code>, <code>gtm_verify_claims</code>, and
+    <code>gtm_write_output</code>. Resources: <code>gtm://brand-config</code> and
+    <code>gtm://latest-signals</code>.
+  </p>
+
+  <h2>Antigravity</h2>
+  <p>
+    Run <strong>GTM: Register MCP Server</strong> from the Command Palette to register
+    <code>.vscode/mcp.json</code>, or point your workspace MCP settings at <code>gtm serve</code>
+    over <code>stdio</code>.
+  </p>
+</BaseLayout>

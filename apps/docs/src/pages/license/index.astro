@@ -1,0 +1,46 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="License & FAQ"
+  description="PolyForm Noncommercial 1.0.0 FAQ, privacy guarantees, and optional positioning review information."
+  currentPath="/license/"
+>
+  <h1>License &amp; FAQ</h1>
+
+  <h2>PolyForm Noncommercial 1.0.0</h2>
+  <p>
+    The GTM Positioning Engine is source-available under the
+    <a href="https://polyformproject.org/licenses/noncommercial/1.0.0">PolyForm Noncommercial License 1.0.0</a>.
+    It keeps the toolkit free to read, inspect, and run privately without permitting third parties
+    to repackage or resell the toolkit as a competing commercial product.
+  </p>
+
+  <h3>Frequently Asked Questions</h3>
+  <ul>
+    <li>
+      <strong>Does my source code leave my machine?</strong> No. <code>@gtm-sdk/core</code> makes
+      zero outbound HTTP/HTTPS requests and enforces repository-root containment.
+    </li>
+    <li>
+      <strong>Can third parties resell or bundle this toolkit into a paid SaaS?</strong> No.
+      Repackaging or reselling the toolkit requires a separate commercial license.
+    </li>
+    <li>
+      <strong>How is the project sustained?</strong> Through optional community sponsorship,
+      commercial licensing inquiries, and founder-requested human positioning teardowns.
+    </li>
+  </ul>
+
+  <h2>Optional Positioning Teardown &amp; Sponsorship</h2>
+  <p>
+    Want a human review of the positioning brief generated from your repository, or need a
+    commercial license to embed the engine inside a product? Open an issue or sponsor the
+    maintainers on GitHub.
+  </p>
+  <div class="cta-row">
+    <a class="btn primary" href="/quickstart/">Start Running Locally</a>
+    <a class="btn" href="/">Back to Overview</a>
+  </div>
+</BaseLayout>

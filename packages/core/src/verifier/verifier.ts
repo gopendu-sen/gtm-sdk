@@ -155,10 +155,13 @@ function buildEvidenceText(signals: SignalInventory): string {
 function rewriteExaggeratedClaim(claim: string): string {
   let updated = claim;
   for (const { pattern } of EXAGGERATED_PATTERNS) {
-    updated = updated.replace(new RegExp(pattern.source, "gi"), "measurable");
+    updated = updated.replace(new RegExp(pattern.source, "gi"), "[unverified claim removed]");
   }
   return updated
-    .replace(/\bmeasurable\s+measurable\b/gi, "measurable")
+    .replace(
+      /\[unverified claim removed\](?:\s+\[unverified claim removed\])+/gi,
+      "[unverified claim removed]",
+    )
     .replace(/\s{2,}/g, " ")
     .trim();
 }

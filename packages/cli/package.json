@@ -1,0 +1,29 @@
+{
+  "name": "@gtm-sdk/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Local-first CLI for the GTM Positioning Engine",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "bin": {
+    "gtm": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "lint": "eslint .",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@gtm-sdk/core": "workspace:*",
+    "commander": "^13.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.1"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@gtm-sdk/docs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Static documentation and landing page for the GTM Positioning Engine",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "scripts": {
+    "lint": "eslint .",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node scripts/check-links.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.7.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}

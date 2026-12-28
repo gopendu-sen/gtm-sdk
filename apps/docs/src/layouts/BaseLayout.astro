@@ -1,0 +1,237 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  currentPath?: string;
+}
+
+const { title, description, currentPath = "/" } = Astro.props;
+const navItems = [
+  { href: "/", label: "Overview" },
+  { href: "/quickstart/", label: "Quickstart" },
+  { href: "/goals/", label: "Goals & Config" },
+  { href: "/license/", label: "License & FAQ" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} — GTM Positioning Engine</title>
+    <meta name="description" content={description} />
+    <style>
+      :root {
+        --bg: #0e1116;
+        --surface: #161b22;
+        --border: #28303d;
+        --text: #e6edf3;
+        --muted: #9ca7b4;
+        --accent: #58a6ff;
+        --accent-soft: rgba(88, 166, 255, 0.14);
+        --ok: #3fb950;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .shell {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 1.25rem;
+      }
+      header {
+        border-bottom: 1px solid var(--border);
+        background: rgba(14, 17, 22, 0.92);
+        position: sticky;
+        top: 0;
+        backdrop-filter: blur(8px);
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem 0;
+        flex-wrap: wrap;
+      }
+      .brand {
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: -0.01em;
+      }
+      .links {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .links a {
+        color: var(--muted);
+        font-size: 0.95rem;
+        padding: 0.25rem 0.5rem;
+        border-radius: 6px;
+      }
+      .links a.active,
+      .links a:hover {
+        color: var(--text);
+        background: var(--accent-soft);
+        text-decoration: none;
+      }
+      main {
+        padding: 2.5rem 0 4rem;
+      }
+      h1 {
+        font-size: clamp(1.9rem, 4vw, 2.75rem);
+        line-height: 1.15;
+        margin: 0 0 1rem;
+        letter-spacing: -0.02em;
+      }
+      h2 {
+        margin-top: 2.5rem;
+        margin-bottom: 0.75rem;
+        font-size: 1.4rem;
+      }
+      h3 {
+        margin-top: 1.5rem;
+        margin-bottom: 0.5rem;
+        font-size: 1.05rem;
+      }
+      p,
+      li {
+        color: var(--muted);
+      }
+      strong {
+        color: var(--text);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1rem;
+        margin: 1.75rem 0;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 1.1rem 1.25rem;
+      }
+      .card h3 {
+        margin-top: 0;
+        color: var(--text);
+      }
+      .badge {
+        display: inline-block;
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        color: var(--ok);
+        border: 1px solid rgba(63, 185, 80, 0.45);
+        background: rgba(63, 185, 80, 0.1);
+        margin-bottom: 0.75rem;
+      }
+      pre {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 1rem;
+        overflow-x: auto;
+        color: var(--text);
+        font-size: 0.9rem;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.9em;
+        color: var(--text);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1.25rem 0;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        padding: 0.7rem 0.9rem;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      th {
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .cta-row {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        margin-top: 1.5rem;
+      }
+      .btn {
+        display: inline-block;
+        padding: 0.6rem 1.05rem;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        border: 1px solid var(--border);
+        color: var(--text);
+        background: var(--surface);
+      }
+      .btn.primary {
+        background: var(--accent);
+        color: #0b1016;
+        border-color: var(--accent);
+      }
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 1.5rem 0 2.5rem;
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="shell">
+        <nav>
+          <a class="brand" href="/">GTM Positioning Engine</a>
+          <div class="links">
+            {
+              navItems.map((item) => (
+                <a class={currentPath === item.href ? "active" : ""} href={item.href}>
+                  {item.label}
+                </a>
+              ))
+            }
+          </div>
+        </nav>
+      </div>
+    </header>
+    <main class="shell">
+      <slot />
+    </main>
+    <footer>
+      <div class="shell">
+        Local-first, zero-egress GTM positioning toolkit · Source-available under PolyForm
+        Noncommercial 1.0.0.
+      </div>
+    </footer>
+  </body>
+</html>

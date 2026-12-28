@@ -187,7 +187,7 @@ function extractCargoManifest(filePath: string, content: string): PackageManifes
 function extractGoManifest(filePath: string, content: string): PackageManifest {
   const moduleMatch = /^module\s+(\S+)/m.exec(content);
   const dependencies: string[] = [];
-  const requireMatches = content.matchAll(/^\s*([a-z0-9.-]+\/[^\s]+)\s+v[\d.]+/gm);
+  const requireMatches = content.matchAll(/^(?:require\s+)?\s*([a-z0-9.-]+\/[^\s]+)\s+v[\d.]+/gm);
   for (const m of requireMatches) {
     if (m[1]) {
       dependencies.push(m[1]);

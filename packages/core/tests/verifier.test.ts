@@ -30,11 +30,16 @@ describe("claim verifier", () => {
     expect(verified?.symbol).toBe("reconcileInvoices");
 
     const rewritten = applyVerificationToDraft(draft, result);
+    const [body = "", auditTable = ""] = rewritten.split("## Claim Verification");
     expect(rewritten).toContain("## Claim Verification");
-    expect(rewritten).not.toContain("10x faster");
-    expect(rewritten).not.toContain("Enterprise SSO included");
-    expect(rewritten).not.toContain("/api/quantum-sync");
-    expect(rewritten).toContain("planned; not yet implemented");
+    expect(body).not.toContain("10x faster");
+    expect(body).toContain("[unverified claim removed]");
+    expect(body).not.toContain("Enterprise SSO included");
+    expect(body).not.toContain("/api/quantum-sync");
+    expect(body).toContain("planned; not yet implemented");
+    expect(auditTable).toContain("Verified");
+    expect(auditTable).toContain("Exaggerated");
+    expect(auditTable).toContain("Unsupported");
   });
 
   it("flags nonexistent cited file paths as Unsupported", async () => {

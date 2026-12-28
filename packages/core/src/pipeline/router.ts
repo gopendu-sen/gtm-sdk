@@ -58,7 +58,13 @@ export const GOAL_DEFINITIONS: Record<GoalName, GoalDefinition> = {
   },
 };
 
-export const GOAL_NAMES = Object.keys(GOAL_DEFINITIONS) as GoalName[];
+export const GOAL_NAMES = [
+  "positioning-brief",
+  "landing-page",
+  "launch-kit",
+  "outreach",
+  "release-note",
+] as const satisfies readonly GoalName[];
 
 export function isGoalName(value: string): value is GoalName {
   return Object.hasOwn(GOAL_DEFINITIONS, value);
@@ -71,8 +77,9 @@ export function getGoalDefinition(goal: GoalName): GoalDefinition {
 export function sanitizeTagForFilename(tag: string): string {
   const cleaned = tag
     .trim()
+    .replace(/\.\.+/g, "")
     .replace(/[^a-zA-Z0-9._-]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+    .replace(/^[._-]+|[._-]+$/g, "");
   return cleaned.length > 0 ? cleaned.slice(0, 64) : "unreleased";
 }
 
