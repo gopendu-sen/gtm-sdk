@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+.astro/
+.gtm/out/
+*.vsix
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*

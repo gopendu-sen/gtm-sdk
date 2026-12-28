@@ -1,0 +1,21 @@
+version: 1
+product_name: "LedgerPulse"
+voice:
+  tone: "clear, direct, technical"
+  banned_buzzwords:
+    - "revolutionary"
+    - "game-changing"
+    - "next-gen"
+    - "seamless"
+audience:
+  primary_role: "Billing engineers and finance ops leads"
+  secondary_role: "Startup CTOs"
+cta:
+  primary_label: "Book a Demo"
+  primary_url: "https://example.com/demo"
+ignore:
+  - ".env*"
+  - "secrets/**"
+  - "node_modules/**"
+  - "dist/**"
+  - "internal-notes/**"
